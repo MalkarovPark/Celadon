@@ -1305,7 +1305,26 @@ function buildToC() {
   toc.style.display = "block";
 
   const ul = document.createElement("ul");
+  
+  // (Top) Item
+  const topLi = document.createElement("li");
+  const topA = document.createElement("a");
 
+  topA.href = "javascript:void(0)";
+  topA.textContent = "(Top)";
+
+  topA.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+
+  topLi.appendChild(topA);
+  ul.appendChild(topLi);
+  
+  // Other Items
   headers.forEach((h2, i) => {
 
     const id = "toc-h2-" + i;
